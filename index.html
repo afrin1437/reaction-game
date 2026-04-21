@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reaction Speed Game</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Outfit:wght@400;600;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+ </head>
+ <body class="h-full w-full overflow-auto" style="background: #0a0a0f; font-family: 'Outfit', sans-serif;">
+  <div id="app" class="h-full w-full flex flex-col items-center justify-center px-4 py-8 relative overflow-hidden">
+   <!-- Background orbs -->
+   <div class="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute rounded-full opacity-10" style="width:400px;height:400px;top:-100px;left:-100px;background:radial-gradient(circle,#22c55e,transparent 70%)"></div>
+    <div class="absolute rounded-full opacity-5" style="width:300px;height:300px;bottom:-50px;right:-50px;background:radial-gradient(circle,#3b82f6,transparent 70%)"></div>
+   </div>
+   <header class="relative z-10 text-center mb-8">
+    <h1 id="gameTitle" class="text-4xl md:text-5xl font-black tracking-tight" style="color:#e2e8f0;">Reaction Speed Test</h1>
+    <p id="gameSubtitle" class="mt-2 text-lg font-semibold" style="color:#64748b; font-family:'Space Mono',monospace;">How fast are your reflexes?</p>
+   </header>
+   <main class="relative z-10 w-full max-w-md flex flex-col items-center">
+    <!-- Permission Screen -->
+    <div id="permissionScreen" class="w-full text-center">
+     <div class="pop-in mb-8"><i data-lucide="zap" style="width:64px;height:64px;color:#22c55e;margin:0 auto;"></i>
+     </div>
+     <h2 class="text-3xl md:text-4xl font-black mb-3" style="color:#e2e8f0;">Ready to test your reflexes?</h2>
+     <p class="text-lg font-semibold mb-6" style="color:#94a3b8;">Get ready to click fast when the button turns green.</p><button id="startBtn" class="w-full py-4 rounded-2xl text-xl font-bold transition-all duration-200 hover:scale-105 active:scale-95 pop-in" style="background:linear-gradient(135deg, #22c55e, #16a34a);color:#ffffff;border:none;cursor:pointer;">Start Game</button>
+    </div><!-- Game Zone -->
+    <div id="gameZone" class="btn-zone rounded-3xl flex flex-col items-center justify-center p-6 text-center hidden" style="position: fixed; z-index: 9999; background:#16161f; border: 2px solid #1e1e2e; width: 220px; height: 140px; transition: all 0.4s cubic-bezier(0.4,0,0.2,1);" onclick="handleClick()">
+     <div id="iconArea" class="float">
+      <i data-lucide="zap" style="width:32px;height:32px;color:#64748b;"></i>
+     </div>
+     <p id="gameMessage" class="text-lg font-extrabold leading-tight" style="color:#94a3b8;">Wait for green...</p>
+    </div><!-- Result Area -->
+    <div id="resultArea" class="w-full mt-6 text-center hidden">
+     <div class="pop-in">
+      <p id="reactionTime" class="text-5xl md:text-6xl font-black" style="color:#22c55e; font-family:'Space Mono',monospace;"></p>
+      <p id="reactionLabel" class="text-sm mt-1 font-semibold" style="color:#64748b;">seconds</p>
+      <p id="feedbackMsg" class="text-2xl font-extrabold mt-3" style="color:#e2e8f0;"></p><!-- Speed bar -->
+      <div class="w-full mt-4 rounded-full" style="background:#1e1e2e;height:6px;">
+       <div id="speedBar" class="result-bar" style="width:0%;background:linear-gradient(90deg,#22c55e,#4ade80);"></div>
+      </div>
+     </div>
+    </div><!-- Play Again --> <button id="playAgainBtn" class="hidden mt-6 px-8 py-3 rounded-2xl text-lg font-bold transition-all duration-200 hover:scale-105 active:scale-95 pop-in" style="background:#1e1e2e;color:#e2e8f0;border:1px solid #2e2e3e;" onclick="resetGame()"> <span class="flex items-center gap-2"><i data-lucide="rotate-ccw" style="width:18px;height:18px;"></i> Play Again</span> </button> <!-- High Score Display -->
+    <div id="highScoreSection" class="w-full mt-6 text-center hidden">
+     <div class="flex items-center justify-center gap-2 mb-2"><i data-lucide="trophy" style="width:24px;height:24px;color:#fbbf24;"></i> <span class="text-sm font-bold uppercase tracking-widest" style="color:#64748b;">Personal Best</span>
+     </div>
+     <p id="highScore" class="text-3xl font-black" style="color:#fbbf24;font-family:'Space Mono',monospace;"></p>
+    </div><!-- History -->
+    <div id="historySection" class="w-full mt-8 hidden">
+     <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#475569;">Recent Attempts</p>
+     <div id="historyList" class="flex flex-wrap gap-2 justify-center"></div>
+    </div>
+   </main>
+  </div>
+  <script src="script.js"></script>
+ </body>
+</html>
